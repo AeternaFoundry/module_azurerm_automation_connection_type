@@ -15,5 +15,14 @@ resource "azurerm_automation_connection_type" "automation_connection_types" {
       type         = field.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
